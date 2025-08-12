@@ -1,0 +1,20 @@
+version: "3.1"
+
+services:
+  db:
+    build:
+      context: postgres
+
+    restart: always
+    # env_file: ""
+    
+    environment:
+      POSTGRES_PASSWORD: reviewschedule
+      POSTGRES_USER: reviewschedule
+      POSTGRES_DB: reviewschedule
+    
+    ports:
+      - "5432:5432"
+    
+    volumes:
+      - "./postgres/postgres_data/:/var/lib/postgresql"
